@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>介護職の適職診断</title>
+    <style>
+        /* 診断テストの基本的なスタイル設定 */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+        .aptitude-test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 30px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            background-color: #ffffff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #1a73e8; /* Google Blue */
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 15px;
+        }
+        .question-block {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed #ccc;
+        }
+        .question-block:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        .question-title {
+            font-size: 1.15em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .choice-label {
+            display: block;
+            margin-bottom: 10px;
+            padding: 12px;
+            border: 1px solid #c9dfff;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s, box-shadow 0.2s;
+            background-color: #f0f7ff;
+        }
+        .choice-label:hover {
+            background-color: #e3f2fd;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        input[type="radio"] {
+            margin-right: 10px;
+            vertical-align: middle;
+            transform: scale(1.2); /* ラジオボタンを少し大きく */
+        }
+        .submit-button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #1a73e8; 
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: background-color 0.2s;
+        }
+        .submit-button:hover {
+            background-color: #0c61cf;
+        }
+        #results-area {
+            margin-top: 40px;
+            padding: 25px;
+            border: 3px solid #1a73e8;
+            border-radius: 10px;
+            background-color: #e9f5ff;
+            display: none; /* 初期状態では非表示 */
+        }
+        #results-area h3 {
+            color: #1a73e8;
+            border-bottom: 2px solid #1a73e8;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        #main-result strong {
+            font-size: 1.4em;
+            color: #d90000; /* 第一適職を赤く強調 */
+        }
+        #top-results-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        #top-results-list li {
+            padding: 5px 0;
+            border-bottom: 1px dotted #ccc;
+        }
+    </style>
+</head>
+<body>
+
+<div class="aptitude-test-container">
+    <h2>介護職の適職診断（全10問）</h2>
+    <p>ご自身の考えに最も近いものを選んでください。</p>
+
+    <form id="aptitude-form">
+        <div class="question-block">
+            <div class="question-title">Q1. 働く上で最も重視するのは？</div>
+            <label class="choice-label"><input type="radio" name="q1" value="A" required> A. 組織全体の効率を考え、仕組みを改善・管理すること。</label>
+            <label class="choice-label"><input type="radio" name="q1" value="B"> B. 利用者一人ひとりの暮らしに寄り添い、身体介護を丁寧に提供すること。</label>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">Q2. 困難な状況での自分の強みは？</div>
+            <label class="choice-label"><input type="radio" name="q2" value="A" required> A. 感情的にならず、安定した精神で業務を淡々と遂行できる。</label>
+            <label class="choice-label"><input type="radio" name="q2" value="B"> B. 専門性を活かし、課題解決のために活発に意見を出し、行動できる。</label>
+        </div>
+        
+        <div class="question-block">
+            <div class="question-title">Q3. 上司や組織の方針への態度は？</div>
+            <label class="choice-label"><input type="radio" name="q3" value="A" required> A. 自分の意見とは違っても、まずは上司の指示に従い、それを実行する。</label>
+            <label class="choice-label"><input type="radio" name="q3" value="B"> B. 納得できない点があれば、改善を求めて積極的に自分の考えを主張する。</label>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">Q4. 理想とするサービス提供は？</div>
+            <label class="choice-label"><input type="radio" name="q4" value="A" required> A. 居宅（自宅）での生活を支えるため、外部サービスを計画・調整する。</label>
+            <label class="choice-label"><input type="radio" name="q4" value="B"> B. 施設（入居）での生活全般を支えるため、チームで深く関わる。</label>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">Q5. 利用者さんとの関わり方で好むのは？</div>
+            <label class="choice-label"><input type="radio" name="q5" value="A" required> A. 小規模な環境で、認知症の方と家庭的に深く関わる。</label>
+            <label class="choice-label"><input type="radio" name="q5" value="B"> B. 大規模な環境で、医療ニーズの高い方や看取りまで支援する。</label>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">Q6. サービス提供の「時間」として好むのは？</div>
+            <label class="choice-label"><input type="radio" name="q6" value="A" required> A. 利用者さんの自宅を訪問し、短時間・一対一の支援を行う。</label>
+            <label class="choice-label"><input type="radio" name="q6" value="B"> B. 施設や事業所で、日中または24時間体制で勤務する。</label>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">Q7. サービスの目的として共感するのは？</div>
+            <label class="choice-label"><input type="radio" name="q7" value="A" required> A. 在宅復帰やリハビリを重視し、自立を促す集中的な支援。</label>
+            <label class="choice-label"><input type="radio" name="q7" value="B"> B. 生活の継続を第一に、日々の活動を一緒に楽しみ、レクリエーションを行う。</label>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">Q8. 職場の「雰囲気」として理想的なのは？</div>
+            <label class="choice-label"><input type="radio" name="q8" value="A" required> A. 多くの専門職が連携し、医療的ケアにも対応できる手厚い環境。</label>
+            <label class="choice-label"><input type="radio" name="q8" value="B"> B. 職員数が少なく、地域との連携も活発な複合的なサービスを提供する環境。</label>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">Q9. 自分の人柄を表すならどちら？</div>
+            <label class="choice-label"><input type="radio" name="q9" value="A" required> A. 積極的に前に出て引っ張るリーダーシップがある。</label>
+            <label class="choice-label"><input type="radio" name="q9" value="B"> B. 誰に対しても温厚で人当たりが良く、穏やかに接することができる。</label>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">Q10. 仕事における自身の成長意欲は？</div>
+            <label class="choice-label"><input type="radio" name="q10" value="A" required> A. 現状維持を望み、ストレスに鈍感でいることの安定性を重視する。</label>
+            <label class="choice-label"><input type="radio" name="q10" value="B"> B. 専門性を常に高め、新しい知識や技術の習得に意欲的に取り組む。</label>
+        </div>
+
+        <button type="submit" class="submit-button">診断結果を見る</button>
+    </form>
+
+    <div id="results-area">
+        <h3>診断結果</h3>
+        <p id="main-result"></p>
+        <h4>その他の適職（上位3つ）</h4>
+        <ul id="top-results-list"></ul>
+    </div>
+</div>
+
+<script>
+document.getElementById('aptitude-form').addEventListener('submit', function(event) {
+    event.preventDefault(); // フォームの送信を防止
+
+    const form = event.target;
+    const scores = {
+        1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0
+    };
+    const resultsMap = {
+        1: "管理職",
+        2: "特別養護老人ホーム",
+        3: "有料老人ホーム",
+        4: "介護老人保健施設",
+        5: "訪問介護",
+        6: "デイサービス",
+        7: "グループホーム",
+        8: "居宅（在宅）",
+        9: "施設のケアマネジャー",
+        10: "サービス付き高齢者向け住宅や小規模多機能型居宅介護など"
+    };
+
+    // スコアリングロジック（最終合意の対応表を反映）
+    const scoringRules = {
+        q1: { A: [1, 9], B: [2, 3, 4, 5, 6, 7, 10] },
+        q2: { A: [1], B: [2, 4, 5, 8, 9] },
+        q3: { A: [1], B: [2, 3, 4, 6, 7] },
+        q4: { A: [8, 9], B: [2, 3, 4, 7] },
+        q5: { A: [7], B: [2, 3] },
+        q6: { A: [5], B: [2, 3, 4, 6, 7, 10] },
+        q7: { A: [4], B: [6] },
+        q8: { A: [2, 3, 4], B: [10] },
+        q9: { A: [2, 3, 4, 5, 6, 7, 8, 9, 10], B: [1] }, // A: リーダーシップ, B: 温厚・管理職
+        q10: { A: [1], B: [2, 3, 4, 5, 6, 7, 8, 9, 10] } // A: 現状維持/鈍感・管理職, B: 成長意欲
+    };
+
+    // 質問ごとに回答を取得し、スコアを加算
+    for (let i = 1; i <= 10; i++) {
+        const qName = 'q' + i;
+        const answer = form.elements[qName].value;
+
+        if (answer && scoringRules[qName]) {
+            const points = scoringRules[qName][answer];
+            if (points) {
+                points.forEach(resultId => {
+                    scores[resultId]++;
+                });
+            }
+        }
+    }
+
+    // スコアを降順にソートしてランキングを作成
+    const rankedResults = Object.keys(scores).map(key => ({
+        id: parseInt(key),
+        name: resultsMap[parseInt(key)],
+        score: scores[parseInt(key)]
+    })).sort((a, b) => b.score - a.score);
+
+    const mainResult = rankedResults[0];
+    // 同点の場合、全ての同点結果を第一適職として表示
+    const tieResults = rankedResults.filter(r => r.score === mainResult.score);
+    const mainResultNames = tieResults.map(r => `【${r.name}】`).join('、');
+    
+    // 2位以下の結果を取得 (同点を除外)
+    const topResults = rankedResults.filter(r => r.score < mainResult.score).slice(0, 3); 
+
+    // 結果の表示
+    const mainResultText = `<strong>あなたの第一適職は${mainResultNames}です！</strong><br>
+                           <small>(スコア: ${mainResult.score}点)</small>`;
+    
+    document.getElementById('main-result').innerHTML = mainResultText;
+    
+    const topResultsList = document.getElementById('top-results-list');
+    topResultsList.innerHTML = ''; // リストをクリア
+
+    if (topResults.length > 0) {
+        topResults.forEach((result, index) => {
+            const listItem = document.createElement('li');
+            listItem.textContent = `${index + 1}位: ${result.name} (スコア: ${result.score}点)`;
+            topResultsList.appendChild(listItem);
+        });
+        document.querySelector('#results-area h4').textContent = 'その他の適職';
+    } else {
+        document.querySelector('#results-area h4').textContent = '他の適職はありませんでした。（全て同点です）';
+    }
+
+
+    // 結果エリアを表示
+    document.getElementById('results-area').style.display = 'block';
+    // 結果エリアまでスクロール
+    document.getElementById('results-area').scrollIntoView({ behavior: 'smooth' });
+});
+</script>
+
+</body>
+</html>
